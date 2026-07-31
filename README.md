@@ -270,3 +270,33 @@ GET /api/projects/{id}/members/
 **Vishal Prajapati**
 Python Backend Developer
 Django | DRF | Redis | PostgreSQL
+
+---
+
+## 📌 Repository Info
+
+| Field | Details |
+|---|---|
+| **GitHub** | [vdtheone/drf-task-manager-api](https://github.com/vdtheone/drf-task-manager-api) |
+| **Local Path** | `/home/neosoft/vishal/Django/drf-task-manager-api` |
+| **Main Branch** | `main` |
+| **Tech Stack** | Django, DRF, JWT, Analytics, PostgreSQL |
+| **Migrated** | 2026-07-31 — moved from VishalNeosoft24 → vdtheone |
+
+### 🔄 Git Remote
+```bash
+git remote set-url origin git@github.com:vdtheone/drf-task-manager-api.git
+```
+
+### 📋 Quick Commands
+```bash
+# Check status
+git status
+
+# Push changes
+git push origin main
+
+# Pull latest
+git pull origin main
+```
+
