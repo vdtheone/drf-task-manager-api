@@ -1,3 +1,4 @@
+from django.utils import timezone
 from django.db import models
 from users.models import User
 from projects.models import Project
@@ -34,14 +35,70 @@ class Task(models.Model):
     def __str__(self):
         return self.name
 
+# class TaskComment(models.Model):
+#     task = models.ForeignKey(Task, on_delete=models.CASCADE, related_name="comments")
+#     user = models.ForeignKey(User, on_delete=models.CASCADE, null=True)
+#     comment = models.TextField()
+#     created_at = models.DateTimeField(auto_now_add=True)
+#     updated_at = models.DateTimeField(auto_now=True)
+
+#     def __str__(self):
+#         return f"Comment by {self.user} on {self.task}"
+
+
+class SoftDeleteManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(deleted_at__isnull=True)
+
+
 class TaskComment(models.Model):
-    task = models.ForeignKey(Task, on_delete=models.CASCADE, related_name="comments")
-    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True)
+    task = models.ForeignKey(
+        Task,
+        on_delete=models.CASCADE,
+        related_name="comments"
+    )
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
     comment = models.TextField()
+
+    deleted_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        db_index=True
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    # Managers
+    objects = SoftDeleteManager()   # default → active comments
+    all_objects = models.Manager() # includes deleted
+
+    def soft_delete(self):
+        """Soft delete the comment"""
+        self.deleted_at = timezone.now()
+        self.save(update_fields=["deleted_at"])
+
+    def restore(self):
+        """Restore soft-deleted comment"""
+        self.deleted_at = None
+        self.save(update_fields=["deleted_at"])
+
+    @property
+    def is_deleted(self):
+        return self.deleted_at is not None
+
+    def delete(self, using=None, keep_parents=False):
+        """Override delete → soft delete"""
+        self.soft_delete()
 
     def __str__(self):
-        return f"Comment by {self.user} on {self.task}"
+        return f"Comment by {self.user} on Task #{self.task_id}"
+
 
 
 # class TaskAttachment(models.Model):

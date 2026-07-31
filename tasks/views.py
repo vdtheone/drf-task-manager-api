@@ -6,7 +6,7 @@ from tasks.permissions import IsOwnerOrAdmin, IsOwner, CreateTaskPermission
 from tasks.utils.pagination import TaskPagination
 from tasks.utils.search_tasks_func import bump_task_search_version
 from tasks.utils.task_filters import apply_task_filters, get_base_tasks_queryset
-from .serializers import CommentSerializer, TaskSerializer
+from .serializers import CommentSerializer, ListCommentSerializer, TaskSerializer
 from rest_framework.response import Response
 from rest_framework import status
 from .models import Task, TaskComment
@@ -224,7 +224,7 @@ class ListUpdateCommentsView(APIView):
         if not (request.user.is_staff or request.user.is_superuser):
             comments = comments.filter(user=request.user)
 
-        serializer = CommentSerializer(comments, many=True)
+        serializer = ListCommentSerializer(comments, many=True)
         return Response({"message":"All Comments of Task", "comments":serializer.data}, status=status.HTTP_200_OK)
     
     def patch(self, request, pk):

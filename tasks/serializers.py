@@ -97,3 +97,10 @@ class CommentSerializer(ModelSerializer):
     def update(self, instance, validated_data):
         validated_data.pop('task', None)
         return super().update(instance, validated_data)
+    
+    
+class ListCommentSerializer(ModelSerializer):
+    class Meta:
+        model = TaskComment
+        fields = ['id', 'comment', 'created_at']
+        read_only_fields = ['id', 'created_at']
